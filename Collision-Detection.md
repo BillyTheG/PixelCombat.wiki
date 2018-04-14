@@ -7,4 +7,4 @@ A beat'em up game in 2D is stricly depending on the effect what we call **collis
 feeling in playing a character that interacts with the environment and can touch(hit) objects. Therefore, we want to realize that our character is able to inflict and take damage and can collide with his enemy or other objects like projectiles. 
 
 
-![Zorro wihout Collision Detection](https://image.ibb.co/cto7sS/Collision_Detection_Zorro_1.png)
+![Zorro without Collision Detection](https://image.ibb.co/cto7sS/Collision_Detection_Zorro_1.png) ![Zorro with Collision Detection](https://image.ibb.co/jCrhRn/Collision_Detection_Zorro_2.png)
