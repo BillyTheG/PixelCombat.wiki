@@ -8,3 +8,6 @@ feeling in playing a character that interacts with the environment and can touch
 
 
 ![Zorro without Collision Detection](https://image.ibb.co/cto7sS/Collision_Detection_Zorro_1.png) ![Zorro with Collision Detection](https://image.ibb.co/jCrhRn/Collision_Detection_Zorro_2.png)
+
+In order to visualize what we want to achieve I listed two example pictures of Zorro. The left one shows the image without any information about its collision behaviour.  The right picture is a union of small collision boxes that form a polygon and describe the collision as a two-dimension field (x,y) holding a finite set of points. 
+
