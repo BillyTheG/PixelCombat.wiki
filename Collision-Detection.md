@@ -24,6 +24,5 @@ It is clear, that one rectangle <a href="https://www.codecogs.com/eqnedit.php?la
 
 ![Zorro with Collision Detection](https://image.ibb.co/jttnRn/Collision_Detection_Zorro_5.png)
 
-Finally the last picture resamples a union of small collision boxes that form the whole polygon. You can notice that for 
-n -> infinity the collision area will be more accurate. That's called **approximation**.  
+Finally the last picture resamples a union of many small collision boxes that form the whole polygon. You can notice that for <a href="https://www.codecogs.com/eqnedit.php?latex=n&space;\to&space;\infty" target="_blank"><img src="https://latex.codecogs.com/gif.latex?n&space;\to&space;\infty" title="n \to \infty" /></a> the collision area <a href="https://www.codecogs.com/eqnedit.php?latex=A" target="_blank"><img src="https://latex.codecogs.com/gif.latex?A" title="A" /></a> will be more accurate. That's called **approximation**.  
 
