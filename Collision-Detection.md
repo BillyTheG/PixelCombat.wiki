@@ -73,6 +73,7 @@ This is due to the fact, that we have straight borders. For measuring distances 
 According to this, we only need to establish four inequalities, that prove the distance from each border. If the distance is overall positive (right side is bigger than the left side of the inequation), both rectangles must intersect with each other. This is the case where parts of one rectangle are lying within the second rectangle.
 
 **Collide And Hit** 
+
 Think of a normal collision. That should only block the moving behavior or create an impulse on the objects. For this, we need the intervention of physics where we have to increase/decrease the velocities VX or VY. But the question is in what direction? This can be answered through examining the **intersection box**:
 
 ![Intersection Box](https://image.ibb.co/cSvU6n/Collision_Detection_Intersectopn_Rectangle.png)
@@ -141,4 +142,8 @@ In the above standing picture there are given two rectangles. They both intersec
     }
 ````
 
+Another situation is given when we deal with **hit boxes**, the kind of rectangles that if touched create a damage effect. In this game I am using a further attribute to distinguish the collision from damaging and not damaging effects by the boolean **hits**. For example:
 
+![Hit Collision](https://image.ibb.co/k4Zc97/Collision_Detection_Natsu_3.png)
+
+This hit animation from the character Natsu shows the parts of the body that would deal damage when in contact with one green box from the enemy. In order to approve this, we have to check the hits parameter. Hence, in this picture three collision boxes should have the hits parameter set to **true**
