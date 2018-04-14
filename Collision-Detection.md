@@ -47,10 +47,12 @@ Finally the last picture resamples a union of many small collision boxes that fo
 
 What about circles that we can use to define the collision area. Well, there are two reasons why I do not use them allthough circles can be sometimes better to cover up an images's collision area, especially round projectiles. 
 
-First Reason (Easier Definition)
+**First Reason (Easier Definition)**
+
 If we know the one corner point of the rectangle with the width and height we can easily compute the inner area. Remember, that we only need three information to specify one rectangle object. 
 
-Secon Reason (Easier Collision Detection)
+**Secon Reason (Easier Collision Detection)**
+
 This is due to the fact, that we have straight borders. For measuring distances from rectangle objects the required math is not that hard:
 ```java
 	/**
@@ -68,3 +70,5 @@ This is due to the fact, that we have straight borders. For measuring distances 
 	}
 
 ```
+According to this, we only need to establish four inequalities, that prove the distance from each border. If the distance is overall positive (right side is bigger than the left side of the inequation), both rectangles must intersect with each other. This is the case that parts of one rectangle are lying within the second rectangle.
+ 
