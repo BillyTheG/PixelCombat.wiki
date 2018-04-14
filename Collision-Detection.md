@@ -11,7 +11,7 @@ feeling in playing a character that interacts with the environment and can touch
 
 In this short introduction we want to create a collision area for our character **zorro**. For the next part we will deal with the sole standing animation of that char. Our goal is to provide a collision area, that covers up the body of zorro for enabling the collision.
 
-The collision area is defined as a two-dimension field (plane) with h<sub>&theta;</sub>(x) = &theta;<sub>o</sub> x + &theta;<sub>1</sub>x coordinates, holding a finite set of points. The first picture shows the image without any information about its collision behaviour. 
+The collision area is defined as a two-dimension field (plane) with <a href="https://www.codecogs.com/eqnedit.php?latex=(x,y)" target="_blank"><img src="https://latex.codecogs.com/gif.latex?(x,y)" title="(x,y)" /></a> coordinates, holding a finite set of points. The first picture shows the image without any information about its collision behaviour. 
 
 ![Zorro with Collision Detection](https://image.ibb.co/gm95CS/Collision_Detection_Zorro_4.png) 
 
