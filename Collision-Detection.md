@@ -24,11 +24,19 @@ It is clear, that one rectangle <a href="https://www.codecogs.com/eqnedit.php?la
 
 With this principle, we can write one possible code that proceeds it:
 ```java
-
+//...
+//..
 for(int i = 0;i<n;i++){
+   for(int j = 0;j<m;j++){
+       boolean collides = collisionBoxes1.get(i).collides(collisionBoxes2.get(j));
+       if(collides)
+         return true;
+   }
 }
+return false;
 
-
+//...
+//..
 ````
 
 ![Zorro with Collision Detection](https://image.ibb.co/jttnRn/Collision_Detection_Zorro_5.png)
