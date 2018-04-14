@@ -70,5 +70,65 @@ This is due to the fact, that we have straight borders. For measuring distances 
 	}
 
 ```
-According to this, we only need to establish four inequalities, that prove the distance from each border. If the distance is overall positive (right side is bigger than the left side of the inequation), both rectangles must intersect with each other. This is the case that parts of one rectangle are lying within the second rectangle.
- 
+According to this, we only need to establish four inequalities, that prove the distance from each border. If the distance is overall positive (right side is bigger than the left side of the inequation), both rectangles must intersect with each other. This is the case where parts of one rectangle are lying within the second rectangle.
+
+**Collide And Hit** 
+
+Not all rectangles should deal damage, when intersecting. Think of normal collision. That should only block the moving behavior or create an impulse on the objects. For this, we need the intervention of physics where we have to increase/decrease the vertices VX or VY. 
+
+Here is one example, what happens if two collision boxes overlap:
+
+```java
+float x1 = iRect.getUpperLeft().x;
+    float y1 = iRect.getUpperLeft().y;
+    float x2 = player1.boxLogic.currentColBox.getUpperLeft().x;
+    float y2 = player1.boxLogic.currentColBox.getUpperLeft().y;
+    float w1 = iRect.getWidth();
+    float h1 = iRect.getHeight();
+    float w2 = player1.boxLogic.currentColBox.getWidth();
+    float h2 = player1.boxLogic.currentColBox.getHeight();
+    
+    
+    if ((x1 + w1 / 2.0F > x2 + w2 / 2.0F) && (!player1.collidesX))
+    {
+      player1.physics.VX = (-1.0F * Math.abs(player1.physics.VX));
+      player1.collidesX = true;
+    }
+    if ((x1 + w1 / 2.0F < x2 + w2 / 2.0F) && (!player1.collidesX))
+    {
+      player1.physics.VX = Math.abs(player1.physics.VX);
+      player1.collidesX = true;
+    }
+    if ((y1 + h1 / 2.0F > y2 + h2 / 2.0F) && (!player1.collidesY))
+    {
+      player1.physics.VY = (0.0F - Math.abs(player1.physics.VY));
+      player1.collidesY = true;
+      if (player1.getPos().x < player2.getPos().x)
+      {
+        player1.physics.VX -= 5.0F;
+        player2.physics.VX += 5.0F;
+      }
+      else
+      {
+        player1.physics.VX += 5.0F;
+        player2.physics.VX -= 5.0F;
+      }
+    }
+    if ((y1 + h1 / 2.0F < y2 + h2 / 2.0F) && (!player1.collidesY))
+    {
+      player1.physics.VY = Math.abs(player1.physics.VY);
+      player1.collidesY = true;
+      if (player1.getPos().x < player2.getPos().x)
+      {
+        player1.physics.VX -= 5.0F;
+        player2.physics.VX += 5.0F;
+      }
+      else
+      {
+        player1.physics.VX += 5.0F;
+        player2.physics.VX -= 5.0F;
+      }
+    }
+````
+
+
