@@ -16,9 +16,13 @@ The collision area is defined as a two-dimension field (plane) with <a href="htt
 ![Zorro with Collision Detection](https://image.ibb.co/gm95CS/Collision_Detection_Zorro_4.png) 
 
 If we keep an eye on the next picture the picture has been extended with a green rectangle or what I call: the **collision box**.  This rectangle reflects the collision area. Any object (with collision boxes) that intersects with this rectangle will send a signal of one collision event.
-It is clear, that one rectangle will not be enough to embody zorro's "real" collision area, since it does not cover up all parts of zorros body. So we can add more rectangles as shown in the next picture. To check for a 
+It is clear, that one rectangle <a href="https://www.codecogs.com/eqnedit.php?latex=A_i" target="_blank"><img src="https://latex.codecogs.com/gif.latex?A_i" title="A_i" /></a> will not be enough to embody zorro's "real" collision area, since it does not cover up all parts of zorros body. So we can add more rectangles as shown in the next picture:
 
-![Zorro with Collision Detection](https://image.ibb.co/hKWwK7/Collision_Detection_Zorro_3.png) ![Zorro with Collision Detection](https://image.ibb.co/jttnRn/Collision_Detection_Zorro_5.png)
+![Zorro with Collision Detection](https://image.ibb.co/hKWwK7/Collision_Detection_Zorro_3.png) 
+
+ To check for a collision event, we have to compare all collision boxes with each other, resulting in quadratic expenditure <a href="https://www.codecogs.com/eqnedit.php?latex=n^2" target="_blank"><img src="https://latex.codecogs.com/gif.latex?n^2" title="n^2" /></a>. So we have unite all rectangles to one polygon: <a href="https://www.codecogs.com/eqnedit.php?latex=A&space;=&space;\bigcup_{i}^{n}&space;A_i&space;=&space;A_1&space;\cup&space;A_2&space;\cup&space;...&space;\cup&space;A_n" target="_blank"><img src="https://latex.codecogs.com/gif.latex?A&space;=&space;\bigcup_{i}^{n}&space;A_i&space;=&space;A_1&space;\cup&space;A_2&space;\cup&space;...&space;\cup&space;A_n" title="A = \bigcup_{i}^{n} A_i = A_1 \cup A_2 \cup ... \cup A_n" /></a>
+
+![Zorro with Collision Detection](https://image.ibb.co/jttnRn/Collision_Detection_Zorro_5.png)
 
 Finally the last picture resamples a union of small collision boxes that form the whole polygon. You can notice that for 
 n -> infinity the collision area will be more accurate. That's called **approximation**.  
