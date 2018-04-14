@@ -9,5 +9,8 @@ feeling in playing a character that interacts with the environment and can touch
 
 ![Zorro without Collision Detection](https://image.ibb.co/cto7sS/Collision_Detection_Zorro_1.png) ![Zorro with Collision Detection](https://image.ibb.co/gm95CS/Collision_Detection_Zorro_4.png) ![Zorro with Collision Detection](https://image.ibb.co/hKWwK7/Collision_Detection_Zorro_3.png) ![Zorro with Collision Detection](https://image.ibb.co/jttnRn/Collision_Detection_Zorro_5.png)
 
-In order to visualize what we want to achieve I listed two example pictures of Zorro. The left one shows the image without any information about its collision behaviour.  The right picture is a union of small collision boxes that form a polygon and describe the collision as a two-dimension field (x,y) holding a finite set of points. 
+In order to visualize what we want to achieve, I have listed an example. In this short introduction we want to create a collision area for our character **zorro** . The collision area is defined as a two-dimension field (plane) with x,y coordinates, holding a finite set of points. The upper-left picture shows the image without any information about its collision behaviour. If we keep an eye on the next picture the empty collision area has been extended with a rectangle or what I call: the **collision box**.  
+
+Finally the last picture resamples a union of small collision boxes that form the whole polygon. You can notice that for 
+n -> infinity the collision area will be more accurate. That's called **approximation**.  
 
