@@ -37,9 +37,34 @@ return false;
 
 //...
 //..
-````
+```
 
 ![Zorro with Collision Detection](https://image.ibb.co/jttnRn/Collision_Detection_Zorro_5.png)
 
-Finally the last picture resamples a union of many small collision boxes that form the whole polygon. You can notice that for <a href="https://www.codecogs.com/eqnedit.php?latex=n&space;\to&space;\infty" target="_blank"><img src="https://latex.codecogs.com/gif.latex?n&space;\to&space;\infty" title="n \to \infty" /></a> the collision area <a href="https://www.codecogs.com/eqnedit.php?latex=A" target="_blank"><img src="https://latex.codecogs.com/gif.latex?A" title="A" /></a> will be more accurate. That's called **approximation**.  
+Finally the last picture resamples a union of many small collision boxes that form the whole polygon. You can notice that for <a href="https://www.codecogs.com/eqnedit.php?latex=n&space;\to&space;\infty" target="_blank"><img src="https://latex.codecogs.com/gif.latex?n&space;\to&space;\infty" title="n \to \infty" /></a> the collision area <a href="https://www.codecogs.com/eqnedit.php?latex=A" target="_blank"><img src="https://latex.codecogs.com/gif.latex?A" title="A" /></a> will be more accurate. That's called **approximation**.  It is clear that we cannot define infinite rectangles, as we would need infinite memory which is not possible. So we have to be satisfied with a certain number that should also not be to big, as the number of comparisons increase. 
 
+**Why Rectangles?**
+
+What about circles that we can use to define the collision area. Well, there are two reasons why I do not use them allthough circles can be sometimes better to cover up an images's collision area, especially round projectiles. 
+
+First Reason (Easier Definition)
+If we know the one corner point of the rectangle with the width and height we can easily compute the inner area. Remember, that we only need three information to specify one rectangle object. 
+
+Secon Reason (Easier Collision Detection)
+This is due to the fact, that we have straight borders. For measuring distances from rectangle objects the required math is not that hard:
+```java
+	/**
+	 * Checks if two rectangles overlap
+	 * 
+	 * @param r1 rectangle r1
+	 * @param r2 rectangle r2
+	 * @return do rectangles collide
+	 */
+	public static boolean isCollision(BoundingRectangle r1, BoundingRectangle r2) {
+		 return r1.getUpperLeft().x < r2.getUpperLeft().x + r2.getWidth()  &&
+				 r2.getUpperLeft().x < r1.getUpperLeft().x + r1.getWidth()  &&
+				 r1.getUpperLeft().y < r2.getUpperLeft().y  + r2.getHeight() &&
+				 r2.getUpperLeft().y < r1.getUpperLeft().y + r1.getHeight();
+	}
+
+```
