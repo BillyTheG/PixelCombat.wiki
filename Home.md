@@ -1,1 +1,1 @@
-Welcome to the PixelCombat wiki!
+**Welcome to the PixelCombat WiKi!**
