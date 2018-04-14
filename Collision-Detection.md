@@ -20,7 +20,16 @@ It is clear, that one rectangle <a href="https://www.codecogs.com/eqnedit.php?la
 
 ![Zorro with Collision Detection](https://image.ibb.co/hKWwK7/Collision_Detection_Zorro_3.png) 
 
- To check for a collision event, we have to compare all collision boxes with each other, resulting in quadratic expenditure <a href="https://www.codecogs.com/eqnedit.php?latex=n*m" target="_blank"><img src="https://latex.codecogs.com/gif.latex?n*m" title="n*m" /></a>. So we have unite all rectangles to one polygon: <a href="https://www.codecogs.com/eqnedit.php?latex=A&space;=&space;\bigcup_{i}^{n}&space;A_i&space;=&space;A_1&space;\cup&space;A_2&space;\cup&space;...&space;\cup&space;A_n" target="_blank"><img src="https://latex.codecogs.com/gif.latex?A&space;=&space;\bigcup_{i}^{n}&space;A_i&space;=&space;A_1&space;\cup&space;A_2&space;\cup&space;...&space;\cup&space;A_n" title="A = \bigcup_{i}^{n} A_i = A_1 \cup A_2 \cup ... \cup A_n" /></a>
+ To check for a collision event, we have to compare all collision boxes from one object with all from the other, resulting in a (possibly quadratic) expenditure: <a href="https://www.codecogs.com/eqnedit.php?latex=n*m" target="_blank"><img src="https://latex.codecogs.com/gif.latex?n*m" title="n*m" /></a>. So we have to unite all rectangles to one polygon: <a href="https://www.codecogs.com/eqnedit.php?latex=A&space;=&space;\bigcup_{i}^{n}&space;A_i&space;=&space;A_1&space;\cup&space;A_2&space;\cup&space;...&space;\cup&space;A_n" target="_blank"><img src="https://latex.codecogs.com/gif.latex?A&space;=&space;\bigcup_{i}^{n}&space;A_i&space;=&space;A_1&space;\cup&space;A_2&space;\cup&space;...&space;\cup&space;A_n" title="A = \bigcup_{i}^{n} A_i = A_1 \cup A_2 \cup ... \cup A_n" /></a>
+
+With this principle, we can write one possible code that proceeds it:
+```java
+
+for(int i = 0;i<n;i++){
+}
+
+
+````
 
 ![Zorro with Collision Detection](https://image.ibb.co/jttnRn/Collision_Detection_Zorro_5.png)
 
