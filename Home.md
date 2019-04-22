@@ -1,3 +1,3 @@
 **Welcome to the PixelCombat WiKi!**
 
-![](C:\Users\Bilal\Dropbox\PixelCombat\Project_Cover.png)
+![](https://github.com/BillyTheG/PixelCombat-Editor/blob/master/Projec_Cover.png?raw=true)
